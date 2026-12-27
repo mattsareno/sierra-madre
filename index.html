@@ -34,6 +34,7 @@ sup.r{font-size:.58em;line-height:0;vertical-align:super;margin-left:1px}sup.r a
 .refs .refl{font-size:14px;line-height:1.55;padding-left:1.6em;margin:16px 0 20px}.refs .refl li{margin-bottom:10px;padding-left:.3em;scroll-margin-top:80px}.refs .refl a{color:inherit;word-break:break-all}.refs .refl li:target{background:rgba(185,71,31,.1)}
 .g7 .hl .src{font-size:12px;color:var(--mute)}
 .home{position:absolute;top:18px;left:max(5vw,16px);z-index:5;font:500 14px/1 Inter,sans-serif;color:#D9D3C4;text-decoration:none;padding:8px 12px;border:1px solid rgba(217,211,196,.3);border-radius:999px;background:rgba(18,36,28,.55);transition:color .2s,border-color .2s}.home:hover,.home:focus-visible{color:#F0997B;border-color:#F0997B}
+@media(max-width:700px){#g3 text{font-size:17px}.scr .f3{padding-top:8px}}
 .sec.col{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 </style>
 </head>
@@ -459,14 +460,14 @@ stp.addEventListener('keydown',e=>{const c=[...bts].findIndex(b=>b.classList.con
 go(0);
 
 // Graphic 7: land speck + one circle per household/family
-{const Z=document.getElementById('z7'),cap7=document.getElementById('z7cap'),S=420,ox=0,oy=10,side=S*Math.sqrt(300/1.4e6),x=ox+S*0.62,y=oy+S*0.58,cx=612,cy=230,R=158,N=1465;
+{const M7=matchMedia('(max-width:700px)').matches,Z=document.getElementById('z7'),cap7=document.getElementById('z7cap'),S=420,ox=M7?10:0,oy=10,side=S*Math.sqrt(300/1.4e6),x=ox+S*(M7?0.16:0.62),y=oy+S*(M7?0.18:0.58),cx=M7?290:612,cy=M7?285:230,R=M7?150:158,N=1465;if(M7)Z.setAttribute('viewBox','0 0 450 470');
  // pack 1,465 dots inside the circle, filled from the top
  let sp=Math.sqrt(Math.PI*R*R/(N*0.866))*1.02,pts=[];const pack=()=>{pts=[];let row=0;for(let yy=cy-R+sp/2;yy<cy+R;yy+=sp*0.866,row++)for(let xx=cx-R+(row%2?sp/2:0);xx<cx+R;xx+=sp)if(Math.hypot(xx-cx,yy-cy)<R-sp*.6)pts.push([xx,yy])};
  pack();for(let t=0;t<60&&pts.length<N;t++){sp*=0.99;pack()}
  pts.sort((p,q)=>(q[1]-p[1])||(Math.abs(p[0]-cx)-Math.abs(q[0]-cx)));pts=pts.slice(0,N);const dr=sp*.36;
  const lx=x+side/2,ly=y+side/2,ang=Math.atan2(cy-ly,cx-lx);
  Z.innerHTML=`<rect x="${ox}" y="${oy}" width="${S}" height="${S}" fill="#1A7A5E"/><rect x="${x}" y="${y}" width="${side}" height="${side}" fill="#F0997B"/>
- <g id="call" opacity="0" style="transition:opacity .9s"><circle cx="${lx}" cy="${ly}" r="9" fill="none" stroke="#F3F0E8" stroke-width="2"/><line x1="${lx+9*Math.cos(ang)}" y1="${ly+9*Math.sin(ang)}" x2="${cx-R*Math.cos(ang)}" y2="${cy-R*Math.sin(ang)}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><g id="dg" fill="#B9471F">${pts.map(([a,b])=>`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${dr.toFixed(2)}" opacity="0"/>`).join('')}</g><text id="dct" x="${cx}" y="${cy+R+28}" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="var(--ink)">1,465 households</text></g>`;
+ <g id="call" opacity="0" style="transition:opacity .9s"><circle cx="${lx}" cy="${ly}" r="9" fill="none" stroke="#F3F0E8" stroke-width="2"/><line x1="${lx+9*Math.cos(ang)}" y1="${ly+9*Math.sin(ang)}" x2="${cx-R*Math.cos(ang)}" y2="${cy-R*Math.sin(ang)}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--card)" stroke="var(--ink)" stroke-width="1.5"/><g id="dg" fill="#B9471F">${pts.map(([a,b])=>`<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${dr.toFixed(2)}" opacity="0"/>`).join('')}</g><text id="dct" x="${cx}" y="${cy+R+28}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${M7?18:15}" fill="var(--ink)">1,465 households</text></g>`;
  const call=Z.querySelector('#call'),caps=['The Sierra Madre, ~1.4 million ha, and Kaliwa\'s ~300 ha speck','Inside the speck: 1,465 households, one circle each'];
  const dots7=[...Z.querySelectorAll('#dg circle')],dct=Z.querySelector('#dct');let raf7,shown=0;
  const show=n=>{n=Math.max(0,Math.min(N,n));if(n>shown)for(let i=shown;i<n;i++)dots7[i].setAttribute('opacity',1);else for(let i=n;i<shown;i++)dots7[i].setAttribute('opacity',0);shown=n;dct.textContent=n==1?'1 household':`${n.toLocaleString()} households`};
